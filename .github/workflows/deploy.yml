@@ -33,6 +33,8 @@ jobs:
           cp -r index.html app.css manifest.webmanifest sw.js js data icons dist/
 
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
