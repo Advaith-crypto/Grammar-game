@@ -7,6 +7,7 @@ import { escapeHTML as esc, shuffle, fmtDuration, toast, setStreak } from "./ui.
 let bank = null;
 let itemById = new Map();
 let itemsByTopic = new Map();
+let lessonByTopic = new Map();
 let session = null;
 let lastWrongItems = [];
 let deferredPrompt = null;
@@ -48,6 +49,7 @@ function indexBank() {
     if (!itemsByTopic.has(item.topic)) itemsByTopic.set(item.topic, []);
     itemsByTopic.get(item.topic).push(item);
   }
+  lessonByTopic = new Map((bank.lessons ?? []).map((lesson) => [lesson.id, lesson]));
 }
 
 /* ---------------- routing ---------------- */
@@ -735,6 +737,7 @@ function renderSession() {
   const mount = document.getElementById("question");
   renderQuiz(mount, item, {
     mode: session.mode,
+    lesson: lessonByTopic.get(item.topic) ?? null,
     nextLabel: index === total - 1 ? (session.mode === "boss" ? "See score" : "Finish") : "Next",
     onAnswer: (correct) => {
       record(item.id, correct);

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "tenses",
+    "points": [
+      "Simple present = habits, facts and timetables. Watch for every day, usually, always, never.",
+      "Present continuous = happening now or a fixed plan. Watch for now, look!, at the moment, next Sunday.",
+      "Simple past = finished actions with a past time: yesterday, last week, in 2019.",
+      "Present perfect = a past action linked to now, with since, for, just, already, yet, ever or never.",
+      "Past perfect = the earlier of two past actions: had + past participle, often with by the time or before."
+    ]
+  },
+  {
+    "id": "concord",
+    "points": [
+      "Find the real subject first. Phrases like of items, with my friends or in the class do not change it.",
+      "Singular subjects take singular verbs: each, everyone, news, mathematics, the number of.",
+      "Two subjects joined by and take a plural verb.",
+      "With either...or and neither...nor, the verb agrees with the nearer subject.",
+      "A number of means several, so it takes a plural verb."
+    ]
+  },
+  {
+    "id": "modals",
+    "points": [
+      "A modal never takes -s and is followed by the base verb: she can swim, not she cans swim.",
+      "can/could = ability or permission; may = permission or possibility; must = strong obligation or a strong guess.",
+      "mustn't = it is not allowed. needn't / don't have to = it is not necessary.",
+      "should / ought to = advice. would = polite requests and imaginary situations.",
+      "Modal + have + past participle talks about the past: he must have missed the bus."
+    ]
+  },
+  {
+    "id": "conditionals",
+    "points": [
+      "Zero conditional: if + present, present. Used for general truths: if you heat ice, it melts.",
+      "First conditional: if + present, will + verb. A real future possibility.",
+      "Second conditional: if + past, would + verb. An imaginary present: if I were you, I would apologise.",
+      "Third conditional: if + had + past participle, would have + past participle. An unreal past.",
+      "Unless means if not. Never add another not after unless."
+    ]
+  },
+  {
+    "id": "gerunds-infinitives",
+    "points": [
+      "A gerund is verb + -ing used as a noun: Swimming is good exercise.",
+      "After a preposition, always use a gerund: good at solving, look forward to meeting.",
+      "Some verbs take to + verb: decide, hope, promise, want, agree, refuse.",
+      "Some verbs take a gerund: enjoy, avoid, suggest, mind, finish, keep.",
+      "Make and let take the bare verb: made him tell, let us leave. Would rather also takes the bare verb."
+    ]
+  },
+  {
+    "id": "articles",
+    "points": [
+      "a/an = one of many, or the first time we mention something.",
+      "Use a before a consonant sound and an before a vowel sound: a university, an hour.",
+      "the = a specific thing both people know, or something unique: the sun, the best player, the Ganga.",
+      "No article for general plurals and uncountables, most proper names, meals, languages and school used normally.",
+      "Musical instruments take the: she plays the violin."
+    ]
+  },
+  {
+    "id": "prepositions",
+    "points": [
+      "in = months, years, seasons and long periods; on = days and dates; at = clock times and exact points.",
+      "since + starting point (since 2015); for + length of time (for two hours).",
+      "Learn fixed pairs: good at, married to, apologise for, insist on, look forward to, depend on.",
+      "by introduces the doer in a passive sentence; with introduces the tool.",
+      "across = from one side to the other; through = inside something."
+    ]
+  },
+  {
+    "id": "question-tags",
+    "points": [
+      "A positive statement takes a negative tag; a negative statement takes a positive tag.",
+      "Use the same auxiliary or modal as the statement. If there is none, use do/does/did.",
+      "I am takes aren't I. Let's takes shall we. An imperative takes will you.",
+      "Words like nobody, never and hardly make the statement negative, so the tag is positive.",
+      "The pronoun in the tag matches the subject: The boys are playing, aren't they?"
+    ]
+  },
+  {
+    "id": "comparison",
+    "points": [
+      "Short adjectives add -er and -est: tall, taller, tallest.",
+      "Longer adjectives use more and most: difficult, more difficult, most difficult.",
+      "as + adjective + as shows equality; not as ... as shows inequality.",
+      "Use than after a comparative and the before a superlative.",
+      "fewer with countable nouns, less with uncountable nouns. good/bad become better/best and worse/worst."
+    ]
+  },
+  {
+    "id": "relative-clauses",
+    "points": [
+      "who = people as subject; whom = people as object; which = things; that = people or things.",
+      "whose shows possession, where shows place, when shows time, why shows reason.",
+      "After a preposition, use whom or which: both of whom, the house in which.",
+      "A defining clause has no commas: The boy who won is my brother.",
+      "A non-defining clause adds extra information and needs commas at both ends."
+    ]
+  },
+  {
+    "id": "linkers",
+    "points": [
+      "and / both...and add ideas; or / either...or offer a choice; but / yet show contrast.",
+      "although / though / even though + a full clause. despite / in spite of + a noun or gerund.",
+      "because / since / as give a reason; so / so that show a result or purpose.",
+      "however and nevertheless contrast two sentences; therefore shows a result.",
+      "unless = if not; otherwise = if not, then."
+    ]
+  },
+  {
+    "id": "voice",
+    "points": [
+      "Active: the subject does the action. Passive: the subject receives the action.",
+      "Passive = the correct form of be + past participle: is written, was written, has been written.",
+      "The object of the active sentence becomes the subject of the passive sentence.",
+      "Add by + doer only when it matters. Drop it when the doer is unknown: My bicycle was stolen.",
+      "Keep the tense the same when you change voice, and use the past participle, never the past form."
+    ]
+  },
+  {
+    "id": "reported-speech",
+    "points": [
+      "Move the tense one step back: present to past, past to past perfect, will to would.",
+      "Change pronouns to match the speaker: I becomes he or she, my becomes his or her.",
+      "Change time and place words: today becomes that day, tomorrow the next day, here there.",
+      "Yes/no questions become if or whether + statement order; wh-questions keep the wh-word + statement order.",
+      "Imperatives become told / asked / advised + object + (not) to + verb."
+    ]
+  },
+  {
+    "id": "question-formation",
+    "points": [
+      "Most questions follow wh-word + auxiliary + subject + main verb: Where did you go?",
+      "If the wh-word is the subject, do not add an auxiliary: Who called you?",
+      "Embedded questions use statement order: Do you know where he lives?",
+      "Use how many/much for quantity, how far for distance, how old for age.",
+      "In everyday speech the preposition often comes at the end: Who did you talk to?"
+    ]
+  },
+  {
+    "id": "special-structures",
+    "points": [
+      "too + adjective + to = more than is possible: too tired to study.",
+      "so + adjective + that + negative clause: so tired that she cannot study.",
+      "adjective + enough + to, or enough + noun: old enough to vote, enough time to finish.",
+      "No sooner...than and Hardly...when mean as soon as.",
+      "Although + clause = despite / in spite of + noun. such a + adjective + noun = so + adjective."
+    ]
+  },
+  {
+    "id": "word-formation",
+    "points": [
+      "Noun endings: -ness, -ment, -tion, -ity, -ance, -ence.",
+      "Adjective endings: -ful, -less, -ous, -ive, -al, -able.",
+      "Person endings: -er, -or, -ist, -ian. Adverb ending: -ly.",
+      "Read the slot: before a noun you need an adjective; after the or a you usually need a noun.",
+      "Change the spelling carefully: happy becomes happiness, confident becomes confidence."
+    ]
+  },
+  {
+    "id": "phrasal-verbs",
+    "points": [
+      "A phrasal verb is verb + particle, and the particle changes the meaning: give up is not give.",
+      "Common ones: call off (cancel), put off (postpone), look after (care for), find out (discover).",
+      "give up = stop a habit; take over = take control; break down = stop working.",
+      "Some phrasal verbs can be split: turn the lights off / turn off the lights.",
+      "Learn the whole phrase with an example sentence, not the verb alone."
+    ]
+  },
+  {
+    "id": "idioms",
+    "points": [
+      "An idiom means something different from its separate words.",
+      "Learn each idiom with a situation: under the weather = feeling ill.",
+      "once in a blue moon = very rarely; break the ice = start a conversation.",
+      "hit the nail on the head = say exactly the right thing; cost an arm and a leg = be very expensive.",
+      "Match the idiom to the meaning in the sentence; never translate it word by word."
+    ]
+  },
+  {
+    "id": "collocations",
+    "points": [
+      "A collocation is a pair of words that naturally go together: make a mistake, strong tea.",
+      "Verb + noun: make a decision, take a photo, keep a promise, do homework.",
+      "Adjective + noun: heavy rain, strong tea, high price, deep sleep.",
+      "One-word substitutes: a person who writes = author; a place where books are kept = library.",
+      "Learn the whole phrase, because the same meaning may need a different verb in another language."
+    ]
+  },
+  {
+    "id": "syllables",
+    "points": [
+      "A syllable has one vowel sound: beau-ti-ful has three.",
+      "Count vowel sounds, not letters: strength has one syllable.",
+      "Stress can change a word's job: PRE-sent (noun) and pre-SENT (verb).",
+      "Homophones sound the same but are spelled differently: see/sea, hear/here.",
+      "Confusables: affect is usually a verb, effect is usually a noun; lose is the verb, loose is the adjective."
+    ]
+  },
+  {
+    "id": "editing",
+    "points": [
+      "Read the whole sentence first, then look for the part that breaks a rule.",
+      "Check subject–verb agreement, tense, articles, prepositions and comparatives.",
+      "Change only the wrong word and keep the rest of the sentence intact.",
+      "Common errors: She go (goes), The boys was (were), more taller (taller), married with (to).",
+      "After the fix, read the sentence again to check that it sounds right."
+    ]
+  },
+  {
+    "id": "dialogue",
+    "points": [
+      "Match the reply to the function: an offer needs an accept or a polite decline.",
+      "Use complete, polite replies, not one-word answers.",
+      "Would you mind...? + Of course not means yes, I will do it.",
+      "Thanks gets You're welcome; congratulations gets Thank you.",
+      "Keep the register: use sir or madam with teachers, officials and elders."
+    ]
+  },
+  {
+    "id": "jumbled",
+    "points": [
+      "Find the subject first, then the verb, then the object.",
+      "The usual order of adverbials is manner, place, time: She sang sweetly at the concert last night.",
+      "Questions follow wh-word + auxiliary + subject + verb.",
+      "Check agreement and tense after you arrange the words.",
+      "Read the finished sentence aloud to test whether it sounds natural."
+    ]
+  },
+  {
+    "id": "punctuation",
+    "points": [
+      "Use a full stop for statements, a question mark for questions and an exclamation mark for strong feelings.",
+      "Capitalise the first word, proper nouns, days, months, languages and titles.",
+      "Use commas for lists, appositives and introductory phrases; never use a comma to join two sentences.",
+      "Apostrophe: 's for one owner, s' for plural owners. It's means it is; its shows possession.",
+      "In a quotation, put a comma before the quote and keep the final punctuation inside the closing quote."
+    ]
+  }
+]

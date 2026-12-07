@@ -10,7 +10,7 @@ const INSTRUCTIONS = {
 };
 
 export function renderQuiz(mount, item, options = {}) {
-  const { mode = "practice", onAnswer, onNext, nextLabel = "Continue" } = options;
+  const { mode = "practice", lesson = null, onAnswer, onNext, nextLabel = "Continue" } = options;
   const boss = mode === "boss";
   mount.replaceChildren();
 
@@ -23,15 +23,15 @@ export function renderQuiz(mount, item, options = {}) {
   card.append(label);
 
   if (item.type === "edit") {
-    renderEdit(card, item, { boss, onAnswer, onNext, nextLabel });
+    renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel });
   } else {
-    renderChoice(card, item, { boss, onAnswer, onNext, nextLabel });
+    renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel });
   }
 
   mount.append(card);
 }
 
-function renderChoice(card, item, { boss, onAnswer, onNext, nextLabel }) {
+function renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
   const stem = document.createElement("p");
   stem.className = "question-text";
   stem.innerHTML = escapeHTML(item.stem).replace(/_{2,}/g, '<span class="blank"></span>');
@@ -76,7 +76,11 @@ function renderChoice(card, item, { boss, onAnswer, onNext, nextLabel }) {
         showFeedback(card, {
           correct: isCorrect,
           explanation: item.explanation,
-          answer: isCorrect ? null : correctText,
+          lesson,
+          type: item.type,
+          stem: item.stem,
+          chosen: option.text,
+          answer: correctText,
         });
       }
 
@@ -89,7 +93,7 @@ function renderChoice(card, item, { boss, onAnswer, onNext, nextLabel }) {
   });
 }
 
-function renderEdit(card, item, { boss, onAnswer, onNext, nextLabel }) {
+function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
   const passage = document.createElement("p");
   passage.className = "passage question-text";
 
@@ -199,7 +203,12 @@ function renderEdit(card, item, { boss, onAnswer, onNext, nextLabel }) {
             explanation: forced
               ? `A miss this time. ${item.explanation}`
               : item.explanation,
-            answer: isCorrect ? null : correctText,
+            lesson,
+            type: "edit",
+            stem: item.passage,
+            chosen: option.text,
+            answer: correctText,
+            original: item.passage,
             corrected: correctSentence(item.passage, item.errorWord, correctText),
           });
         }
@@ -231,28 +240,100 @@ function appendContinue(card, { boss, onNext, nextLabel }) {
   button.focus({ preventScroll: true });
 }
 
-function showFeedback(card, { correct, explanation, answer, corrected }) {
+function showFeedback(card, { correct, explanation, lesson, type, stem, chosen, answer, original, corrected }) {
   const box = document.createElement("div");
   box.className = `feedback ${correct ? "ok" : "bad"}`;
+
   const title = document.createElement("div");
   title.className = "fb-title";
   title.textContent = correct ? "✓ Correct" : "✕ Not quite";
+  box.append(title);
+
+  if (!correct) {
+    box.append(workedExample({ type, stem, chosen, answer, original, corrected }));
+  }
+
   const body = document.createElement("p");
+  body.className = "fb-why";
   body.textContent = explanation;
-  box.append(title, body);
-  if (corrected) {
-    const line = document.createElement("div");
-    line.className = "answer-line";
-    line.textContent = corrected;
-    box.append(line);
+  box.append(body);
+
+  if (!correct && lesson?.points?.length) {
+    box.append(basicsBlock(lesson));
   }
-  if (answer) {
-    const line = document.createElement("div");
-    line.className = "answer-line";
-    line.textContent = `Answer: ${answer}`;
-    box.append(line);
-  }
+
   card.append(box);
+}
+
+function workedExample({ type, stem, chosen, answer, original, corrected }) {
+  const wrap = document.createElement("div");
+  wrap.className = "worked";
+
+  if (type === "edit" && corrected) {
+    wrap.append(workedLine("✗", original || stem, "bad"));
+    wrap.append(workedLine("✓", corrected, "good"));
+    return wrap;
+  }
+
+  if (/_{2,}/.test(stem || "")) {
+    wrap.append(fillBlankLine(stem, chosen, "bad"));
+    wrap.append(fillBlankLine(stem, answer, "good"));
+    return wrap;
+  }
+
+  const yours = document.createElement("div");
+  yours.className = "worked-line bad";
+  yours.textContent = `✗ You chose: ${chosen}`;
+  const right = document.createElement("div");
+  right.className = "worked-line good";
+  right.textContent = `✓ ${answer}`;
+  wrap.append(yours, right);
+  return wrap;
+}
+
+function workedLine(mark, text, kind) {
+  const line = document.createElement("div");
+  line.className = `worked-line ${kind}`;
+  const badge = document.createElement("span");
+  badge.className = "worked-mark";
+  badge.textContent = mark;
+  line.append(badge, document.createTextNode(text));
+  return line;
+}
+
+function fillBlankLine(stem, word, kind) {
+  const line = document.createElement("div");
+  line.className = `worked-line ${kind}`;
+  const badge = document.createElement("span");
+  badge.className = "worked-mark";
+  badge.textContent = kind === "good" ? "✓" : "✗";
+  line.append(badge);
+  const segments = stem.split(/_{2,}/);
+  segments.forEach((segment, index) => {
+    line.append(document.createTextNode(segment));
+    if (index < segments.length - 1) {
+      const filled = document.createElement("b");
+      filled.textContent = word;
+      line.append(filled);
+    }
+  });
+  return line;
+}
+
+function basicsBlock(lesson) {
+  const block = document.createElement("div");
+  block.className = "basics";
+  const title = document.createElement("div");
+  title.className = "basics-title";
+  title.textContent = "The basics";
+  const list = document.createElement("ul");
+  for (const point of lesson.points) {
+    const item = document.createElement("li");
+    item.textContent = point;
+    list.append(item);
+  }
+  block.append(title, list);
+  return block;
 }
 
 function normalizeWord(word) {

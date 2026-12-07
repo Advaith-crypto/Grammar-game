@@ -11,8 +11,10 @@ export function loadSource(root = process.cwd()) {
   const dataDir = path.join(root, "data");
   const topicsRaw = JSON.parse(fs.readFileSync(path.join(dataDir, "topics.json"), "utf8"));
   const unitsRaw = JSON.parse(fs.readFileSync(path.join(dataDir, "units.json"), "utf8"));
+  const lessonsRaw = JSON.parse(fs.readFileSync(path.join(dataDir, "lessons.json"), "utf8"));
   const topics = Array.isArray(topicsRaw) ? topicsRaw : topicsRaw.topics;
   const units = Array.isArray(unitsRaw) ? unitsRaw : unitsRaw.units;
+  const lessons = Array.isArray(lessonsRaw) ? lessonsRaw : lessonsRaw.lessons;
 
   const itemsDir = path.join(dataDir, "items");
   const files = fs.existsSync(itemsDir)
@@ -23,14 +25,14 @@ export function loadSource(root = process.cwd()) {
     return Array.isArray(parsed) ? parsed : parsed.items ?? [];
   });
 
-  return { topics, units, items, files, dataDir };
+  return { topics, units, lessons, items, files, dataDir };
 }
 
 function normalize(word) {
   return String(word).toLowerCase().replaceAll("’", "'").replace(/[^a-z']/g, "");
 }
 
-export function validate({ topics, units, items }) {
+export function validate({ topics, units, lessons, items }) {
   const errors = [];
   const warnings = [];
   const topicIds = new Set(topics.map((topic) => topic.id));
@@ -94,6 +96,25 @@ export function validate({ topics, units, items }) {
     }
   }
 
+  const lessonIds = new Set();
+  for (const lesson of lessons ?? []) {
+    if (typeof lesson?.id !== "string" || !lesson.id.trim()) {
+      errors.push("a basics lesson is missing an id");
+      continue;
+    }
+    if (lessonIds.has(lesson.id)) errors.push(`lesson ${lesson.id}: duplicate id`);
+    lessonIds.add(lesson.id);
+    if (!topicIds.has(lesson.id)) errors.push(`lesson ${lesson.id}: unknown topic`);
+    if (!Array.isArray(lesson.points) || lesson.points.length < 3) {
+      errors.push(`lesson ${lesson.id}: needs at least 3 basics points`);
+    } else if (lesson.points.some((point) => typeof point !== "string" || !point.trim())) {
+      errors.push(`lesson ${lesson.id}: every basics point must be text`);
+    }
+  }
+  for (const topic of topics) {
+    if (!lessonIds.has(topic.id)) errors.push(`topic ${topic.id}: missing basics lesson`);
+  }
+
   const unitIds = new Set();
   const chapterIds = new Set();
   const referencedTopics = new Set();
@@ -150,14 +171,14 @@ export function validate({ topics, units, items }) {
     warnings.push(`bank has ${items.length} items; the coverage floor is ${topics.length * TOPIC_MIN}`);
   }
 
-  return { errors, warnings, counts, matrix, chapterCount };
+  return { errors, warnings, counts, matrix, chapterCount, lessonCount: lessons?.length ?? 0 };
 }
 
 export function report(result, items, topics) {
   const lines = [];
   lines.push(`items: ${items.length} across ${topics.length} topics`);
   lines.push(`topics with ${TOPIC_MIN}+ items: ${[...result.counts.values()].filter((n) => n >= TOPIC_MIN).length}/${topics.length}`);
-  lines.push(`units: ${result.matrix.length}, chapters: ${result.chapterCount}`);
+  lines.push(`units: ${result.matrix.length}, chapters: ${result.chapterCount}, basics lessons: ${result.lessonCount}`);
   for (const row of result.matrix) {
     lines.push(`  ${row.unit}: ${row.topics} topics, ${row.items} items`);
   }

@@ -19,6 +19,7 @@ const bank = {
   version: new Date().toISOString(),
   units: source.units,
   topics: source.topics,
+  lessons: source.lessons,
   items: [...source.items].sort((a, b) => a.id.localeCompare(b.id)),
 };
 
