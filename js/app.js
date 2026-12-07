@@ -1,7 +1,7 @@
 // Grammar Quest — hash-routed single-player quiz app.
 import { state, record, recordBoss, setLastUnit, dismissInstall, reset, streakCount, totals, dueItems, exportJSON, importJSON } from "./store.js";
 import { masteryOf, isDue, todayISO } from "./srs.js";
-import { renderQuiz } from "./quiz.js";
+import { renderQuiz, correctSentence } from "./quiz.js";
 import { escapeHTML as esc, shuffle, fmtDuration, toast, setStreak } from "./ui.js";
 
 let bank = null;
@@ -82,6 +82,7 @@ function render() {
   const [first, second] = route.segments;
   if (first === "unit" && second) return renderUnit(second);
   if (first === "lab") return renderLab();
+  if (first === "lesson" && second) return renderLesson(second);
   if (first === "practice") return renderPractice(route.params);
   if (first === "review") return renderReview();
   if (first === "stats") return renderStats();
@@ -170,13 +171,13 @@ function ring(pct, size = "", tone = "") {
 function topicRow(topicId) {
   const stats = topicStats(topicId);
   return `
-    <a class="list-row" href="#/practice?topic=${encodeURIComponent(topicId)}">
+    <a class="list-row" href="#/lesson/${encodeURIComponent(topicId)}">
       <div class="grow">
         <div class="list-title">${esc(topicTitle(topicId))}</div>
         <div class="list-sub">${stats.seen}/${stats.total} items · ${stats.pct}% mastery${stats.accuracy === null ? "" : ` · ${stats.accuracy}% accuracy`}</div>
         <div class="bar" style="margin-top:6px"><i style="width:${stats.pct}%"></i></div>
       </div>
-      <span class="chev" aria-hidden="true">›</span>
+      <span class="pill">Study</span>
     </a>`;
 }
 
@@ -245,7 +246,7 @@ function renderMap() {
         <div class="unit-num">24</div>
         <div class="grow">
           <div class="list-title">Grammar Lab</div>
-          <div class="list-sub">All 24 topics, grouped into six strands.</div>
+          <div class="list-sub">Study the basics for all 24 topics, then practise.</div>
         </div>
         <span class="chev" aria-hidden="true">›</span>
       </a>
@@ -295,7 +296,7 @@ function renderUnit(unitId) {
             <h3 style="margin-top:2px">${esc(chapter.title)}</h3>
             ${chapter.author ? `<div class="tiny" style="margin-top:2px">${esc(chapter.author)}</div>` : ""}
             <div class="chips" style="margin-top:10px">
-              ${chapter.topics.map((topicId) => `<a class="chip green" href="#/practice?topic=${encodeURIComponent(topicId)}">${esc(topicTitle(topicId))}</a>`).join("")}
+              ${chapter.topics.map((topicId) => `<a class="chip green" href="#/lesson/${encodeURIComponent(topicId)}">${esc(topicTitle(topicId))}</a>`).join("")}
             </div>
           </section>`).join("")}
       </div>
@@ -330,7 +331,7 @@ function renderLab() {
       <div class="page-head">
         <div class="eyebrow">Grammar Lab</div>
         <h1>Every topic, one place.</h1>
-        <p>Six strands, 24 topics. The ring fills as you practise; the count shows how much of each topic you have seen.</p>
+        <p>Six strands, 24 topics. Tap a topic to study its basics and worked examples first. The ring fills as you practise.</p>
       </div>
       ${strands.map((strand) => {
         const topics = bank.topics.filter((topic) => topic.strand === strand);
@@ -348,6 +349,131 @@ function renderLab() {
           </section>`;
       }).join("")}
     </div>`;
+}
+
+const EXAMPLE_LABELS = {
+  mcq: "Fill the blank",
+  transform: "Rewrite",
+  dialogue: "Dialogue",
+  jumbled: "Word order",
+  edit: "Editing",
+};
+
+function renderLesson(topicId) {
+  const topic = topicById(topicId);
+  if (!topic) return renderLab();
+  const lesson = lessonByTopic.get(topicId);
+  const stats = topicStats(topicId);
+  const examples = lessonExamples(topicId);
+  const count = lesson?.points?.length ?? 0;
+  const order = bank.topics.findIndex((entry) => entry.id === topicId);
+  const nextTopic = order >= 0 ? bank.topics[(order + 1) % bank.topics.length] : null;
+
+  app.innerHTML = `
+    <div class="stack">
+      <a class="back-link" href="#/lab">‹ Grammar Lab</a>
+
+      <section class="card card-hero lesson-hero">
+        <div class="eyebrow">${esc(topic.strand)}</div>
+        <h1>${esc(topic.title)}</h1>
+        <p>${count} rules to know before you practise. Read them once, then try the questions.</p>
+        <div class="lesson-foot">
+          ${ring(stats.pct)}
+          <div class="grow">
+            <div class="lesson-stat">${stats.seen}/${stats.total} items seen</div>
+            <div class="lesson-stat">${stats.accuracy === null ? "No accuracy yet" : `${stats.accuracy}% accuracy`}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card lesson-card">
+        <div class="lesson-head">
+          <h2>The basics</h2>
+          <span class="pill">${count} rules</span>
+        </div>
+        <ol class="lesson-points">
+          ${(lesson?.points ?? []).map((point) => `<li><span>${ruleMarkup(point)}</span></li>`).join("")}
+        </ol>
+      </section>
+
+      ${examples.length ? `
+        <section class="card lesson-card">
+          <div class="lesson-head">
+            <h2>Worked examples</h2>
+            <span class="tiny">from this topic</span>
+          </div>
+          <div class="examples">
+            ${examples.map((item, index) => exampleCard(item, index)).join("")}
+          </div>
+        </section>` : ""}
+
+      <section class="card lesson-cta">
+        <div class="eyebrow">Ready?</div>
+        <h2 style="margin-top:2px">Practise ${esc(topic.title)}</h2>
+        <p class="tiny" style="margin-top:4px">8 questions. Every miss shows the rule and the basics again.</p>
+        <a class="btn btn-primary btn-block" style="margin-top:12px" href="#/practice?topic=${encodeURIComponent(topicId)}">Start practising</a>
+      </section>
+
+      ${nextTopic ? `
+        <a class="next-topic" href="#/lesson/${encodeURIComponent(nextTopic.id)}">
+          <span class="tiny">Next topic</span>
+          <span class="next-title">${esc(nextTopic.title)} <span aria-hidden="true">›</span></span>
+        </a>` : ""}
+
+      <a class="btn btn-ghost btn-block" href="#/lab">All topics</a>
+    </div>`;
+}
+
+function ruleMarkup(point) {
+  const match = point.match(/^([^=]{3,90}?)(\s*=\s*)(.+)$/);
+  if (!match) return esc(point);
+  const head = match[1];
+  const colon = head.lastIndexOf(":");
+  if (colon > 0 && colon < 45) {
+    const lead = head.slice(colon + 1).trim();
+    return `${esc(head.slice(0, colon + 1))} <b>${esc(lead)}</b>${esc(match[2])}${esc(match[3])}`;
+  }
+  return `<b>${esc(head)}</b>${esc(match[2])}${esc(match[3])}`;
+}
+
+function lessonExamples(topicId) {
+  const pool = itemsByTopic.get(topicId) ?? [];
+  const withBlank = pool.filter((item) => item.type === "edit" || /_{2,}/.test(item.stem));
+  const picks = [];
+  for (const item of [...withBlank, ...pool]) {
+    if (picks.includes(item)) continue;
+    picks.push(item);
+    if (picks.length === 2) break;
+  }
+  return picks;
+}
+
+function exampleCard(item, index) {
+  const answer = item.options[item.answer];
+  let body = "";
+
+  if (item.type === "edit") {
+    body = `
+      <div class="ex-line bad"><span class="worked-mark">✗</span><p>${esc(item.passage)}</p></div>
+      <div class="ex-line good"><span class="worked-mark">✓</span><p>${esc(correctSentence(item.passage, item.errorWord, answer))}</p></div>`;
+  } else if (/_{2,}/.test(item.stem)) {
+    const parts = item.stem.split(/_{2,}/).map(esc);
+    body = `<div class="ex-line good"><span class="worked-mark">✓</span><p>${parts.join(`<b>${esc(answer)}</b>`)}</p></div>`;
+  } else {
+    body = `
+      <p class="ex-prompt">${esc(item.stem)}</p>
+      <div class="ex-line good"><span class="worked-mark">✓</span><p>${esc(answer)}</p></div>`;
+  }
+
+  return `
+    <article class="example">
+      <div class="example-head">
+        <span class="example-num">${index + 1}</span>
+        <span class="example-kind">${EXAMPLE_LABELS[item.type] ?? "Example"}</span>
+      </div>
+      ${body}
+      <p class="example-why">${esc(item.explanation)}</p>
+    </article>`;
 }
 
 function renderPractice(params) {

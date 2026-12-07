@@ -934,6 +934,232 @@ h3 {
   margin-top: 16px;
 }
 
+/* ---------- lesson pages ---------- */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 2px -4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.lesson-hero {
+  padding: 22px 20px 20px;
+}
+
+.lesson-hero h1 {
+  margin-top: 4px;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lesson-hero p {
+  margin-top: 7px;
+  max-width: 36ch;
+  font-size: 0.92rem;
+}
+
+.lesson-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+}
+
+.lesson-stat {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #d8e8e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lesson-stat { color: #214a3f; }
+  .lesson-foot { border-top-color: rgb(0 0 0 / 10%); }
+}
+
+.lesson-card {
+  padding: 17px 16px;
+}
+
+.lesson-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lesson-head h2 { font-size: 1.02rem; }
+
+.lesson-points {
+  counter-reset: rule;
+  display: grid;
+  gap: 13px;
+  margin: 15px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-points li {
+  counter-increment: rule;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.lesson-points li::before {
+  content: counter(rule);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.73rem;
+  font-weight: 800;
+}
+
+.lesson-points li span {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.lesson-points b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.lesson-hero .ring {
+  background: conic-gradient(#fdfaf1 var(--p), rgb(255 255 255 / 18%) 0);
+}
+
+.lesson-hero .ring::before {
+  background: #0d4f42;
+}
+
+.lesson-hero .ring > span {
+  color: #f7f3e8;
+}
+
+.next-topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -2px 2px 0;
+  padding: 13px 14px;
+  border: 1px dashed var(--line-soft);
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+.next-topic .next-title {
+  font-size: 0.92rem;
+  font-weight: 750;
+  color: var(--green);
+}
+
+.next-topic .next-title span {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.examples {
+  display: grid;
+  gap: 13px;
+  margin-top: 14px;
+}
+
+.example {
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-2) 45%, var(--surface));
+}
+
+.example-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.example-num {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+@media (prefers-color-scheme: dark) {
+  .example-num { color: #10241e; }
+}
+
+.example-kind {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ex-prompt {
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.ex-line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ex-line + .ex-line { margin-top: 6px; }
+
+.ex-line p { margin: 0; }
+
+.ex-line b {
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.ex-line.bad { background: var(--bad-soft); }
+.ex-line.good { background: var(--ok-soft); }
+.ex-line.bad .worked-mark { color: var(--bad); }
+.ex-line.good .worked-mark { color: var(--ok); }
+
+.example-why {
+  margin-top: 9px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.lesson-cta {
+  background: color-mix(in srgb, var(--green-soft) 40%, var(--surface));
+}
+
 /* ---------- score card ---------- */
 
 .scorecard {

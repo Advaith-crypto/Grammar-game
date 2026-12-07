@@ -347,6 +347,6 @@ function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function correctSentence(passage, wrong, right) {
+export function correctSentence(passage, wrong, right) {
   return passage.replace(new RegExp(escapeRegExp(wrong), "i"), right);
 }
