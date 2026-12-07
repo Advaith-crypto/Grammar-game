@@ -7,6 +7,8 @@ A single-player, offline-capable grammar practice app for the Kerala SSLC (Class
 ## What it does
 
 - Practice sessions of 8 questions: due reviews first, then weak spots, then new items.
+- A study lesson for every topic: 5 basic rules, two worked examples, then a direct practice link.
+- Wrong answers are taught, not just marked: the same sentence is shown with the chosen answer and the correct one, followed by the rule and the topic's basics.
 - Leitner spaced repetition (boxes 0–5, intervals 1/1/3/7/16/35 days).
 - Mastery rings per topic and unit, plus seen/total counts.
 - A 12-question boss round per unit, unlocked once every topic in the unit has been started.
@@ -41,10 +43,11 @@ Source data lives in:
 
 - `data/topics.json` — 24 grammar topics in 6 strands
 - `data/units.json` — 5 units, 15 chapters, each chapter tagged with 3 topics
+- `data/lessons.json` — 5 basic rules per topic, shown on study pages and after a miss
 - `data/items/*.json` — 12 reviewed items per topic
 - `data/bank.json` — generated bundle loaded by the app
 
-`node tools/validate.mjs` checks schema, references, duplicate ids, item shapes, edit passages, unit/chapter/topic coverage and the 12-items-per-topic floor.
+`node tools/validate.mjs` checks schema, references, duplicate ids, item shapes, edit passages, unit/chapter/topic coverage, one basics lesson per topic, and the 12-items-per-topic floor.
 
 All questions are original sentences written for this app; no textbook passages or past-paper questions are reproduced. This is a practice aid, not an official SCERT or SSLC product.
 
