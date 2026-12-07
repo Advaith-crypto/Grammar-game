@@ -1,0 +1,136 @@
+[
+  {
+    "id": "u1",
+    "order": 1,
+    "title": "Trials and Triumphs",
+    "chapters": [
+      {
+        "id": "u1c1",
+        "title": "A Very Old Man with Enormous Wings",
+        "author": "Gabriel García Márquez",
+        "genre": "Short story",
+        "topics": ["tenses", "concord", "relative-clauses"]
+      },
+      {
+        "id": "u1c2",
+        "title": "In the Attic",
+        "genre": "Prose",
+        "topics": ["prepositions", "articles", "word-formation"]
+      },
+      {
+        "id": "u1c3",
+        "title": "\"Friends, Romans, Countrymen…\"",
+        "author": "William Shakespeare",
+        "genre": "Speech",
+        "topics": ["reported-speech", "voice", "dialogue"]
+      }
+    ]
+  },
+  {
+    "id": "u2",
+    "order": 2,
+    "title": "Paths to Progress",
+    "chapters": [
+      {
+        "id": "u2c1",
+        "title": "Breaking Barriers, I Will Fly",
+        "genre": "Speech",
+        "topics": ["modals", "conditionals", "special-structures"]
+      },
+      {
+        "id": "u2c2",
+        "title": "A Phoenix Rises",
+        "genre": "Prose",
+        "topics": ["tenses", "linkers", "editing"]
+      },
+      {
+        "id": "u2c3",
+        "title": "The Seedling",
+        "genre": "Poem",
+        "topics": ["comparison", "punctuation", "syllables"]
+      }
+    ]
+  },
+  {
+    "id": "u3",
+    "order": 3,
+    "title": "The Trumpets of Change",
+    "chapters": [
+      {
+        "id": "u3c1",
+        "title": "Another Day in Paradise",
+        "author": "Phil Collins",
+        "genre": "Song",
+        "topics": ["voice", "reported-speech", "question-tags"]
+      },
+      {
+        "id": "u3c2",
+        "title": "War",
+        "genre": "Poem",
+        "topics": ["conditionals", "modals", "idioms"]
+      },
+      {
+        "id": "u3c3",
+        "title": "A Piece of String",
+        "author": "Guy de Maupassant",
+        "genre": "Short story",
+        "topics": ["tenses", "phrasal-verbs", "collocations"]
+      }
+    ]
+  },
+  {
+    "id": "u4",
+    "order": 4,
+    "title": "Woodland Whispers",
+    "chapters": [
+      {
+        "id": "u4c1",
+        "title": "Shākuntalam",
+        "author": "Kalidasa",
+        "genre": "Play",
+        "topics": ["relative-clauses", "gerunds-infinitives", "word-formation"]
+      },
+      {
+        "id": "u4c2",
+        "title": "Trills and Thrills: Birdwatching in India",
+        "author": "Salim Ali",
+        "genre": "Autobiography",
+        "topics": ["articles", "prepositions", "editing"]
+      },
+      {
+        "id": "u4c3",
+        "title": "The Wild Swans at Coole",
+        "author": "W. B. Yeats",
+        "genre": "Poem",
+        "topics": ["comparison", "punctuation", "syllables"]
+      }
+    ]
+  },
+  {
+    "id": "u5",
+    "order": 5,
+    "title": "Songs of the Self",
+    "chapters": [
+      {
+        "id": "u5c1",
+        "title": "Beloved Boles",
+        "genre": "Prose",
+        "topics": ["reported-speech", "question-formation", "dialogue"]
+      },
+      {
+        "id": "u5c2",
+        "title": "Préférence Nationale",
+        "author": "Fatou Diome",
+        "genre": "Short story",
+        "topics": ["voice", "linkers", "jumbled"]
+      },
+      {
+        "id": "u5c3",
+        "title": "Mirror",
+        "author": "Sylvia Plath",
+        "genre": "Poem",
+        "topics": ["tenses", "question-tags", "idioms"]
+      }
+    ]
+  }
+]

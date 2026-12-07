@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grammar Quest — Kerala SSLC English</title>
+  <meta name="description" content="A single-player grammar practice game for the Kerala SSLC English syllabus. Works offline.">
+  <meta name="theme-color" content="#0E5A4A">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Grammar Quest">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#/map" aria-label="Grammar Quest home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-text">Grammar Quest</span>
+      </a>
+      <div class="streak" id="streak" title="Practice streak">
+        <span class="streak-flame" aria-hidden="true">◆</span>
+        <span id="streakText">0</span>
+      </div>
+    </header>
+
+    <main id="app" class="screen" tabindex="-1" aria-live="polite"></main>
+
+    <nav class="tabbar" aria-label="Main navigation">
+      <a href="#/map" data-tab="map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+        <span>Map</span>
+      </a>
+      <a href="#/practice" data-tab="practice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+        <span>Practice</span>
+      </a>
+      <a href="#/review" data-tab="review">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
+        <span>Review</span>
+        <span class="badge" id="dueBadge" hidden>0</span>
+      </a>
+      <a href="#/stats" data-tab="stats">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <span>Stats</span>
+      </a>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

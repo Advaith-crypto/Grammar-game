@@ -1,0 +1,12 @@
+{
+  "name": "grammar-quest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-player Kerala SSLC English grammar practice PWA.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "validate": "node tools/validate.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}
