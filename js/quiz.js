@@ -1,5 +1,6 @@
 // Question renderers. All item types are tap-only on purpose.
 import { shuffle, escapeHTML } from "./ui.js";
+import { celebrate, stopCelebration } from "./celebrate.js";
 
 const INSTRUCTIONS = {
   mcq: "Choose the correct answer",
@@ -86,6 +87,7 @@ function stopTimer() {
 export function renderQuiz(mount, item, options = {}) {
   const { mode = "practice", lesson = null, onAnswer, onNext, nextLabel = "Continue" } = options;
   const boss = mode === "boss";
+  stopCelebration();
   mount.replaceChildren();
 
   const card = document.createElement("section");
@@ -142,6 +144,7 @@ function renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel })
       const taken = secondsTaken();
       stopTimer();
       const isCorrect = option.text === correctText;
+      if (isCorrect) celebrate(taken);
       buttons.forEach((b) => {
         b.disabled = true;
         if (boss) return;
@@ -295,6 +298,7 @@ function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
         const taken = secondsTaken();
         stopTimer();
         const isCorrect = option.text === correctText && !forced;
+        if (isCorrect) celebrate(taken);
         buttons.forEach((b) => {
           b.disabled = true;
           if (boss) return;

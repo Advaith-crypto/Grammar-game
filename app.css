@@ -1479,6 +1479,72 @@ h3 {
   background: var(--green);
 }
 
+/* ---------- celebrations ---------- */
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding-top: calc(env(safe-area-inset-top) + 14px);
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.celebration-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.celebration-text {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100vw - 36px);
+  padding: 12px 20px;
+  border-radius: 16px;
+  border: 2px solid rgb(255 255 255 / 16%);
+  background: var(--green-deep);
+  color: #fffdf8;
+  text-align: center;
+  font-size: clamp(1.9rem, 9vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 22%);
+  box-shadow: 0 16px 38px rgb(10 65 54 / 35%);
+  animation: celebrate-pop 2s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.tier-1 .celebration-text { color: #ffe08a; }
+.tier-2 .celebration-text { color: #eafff7; }
+.tier-3 .celebration-text { color: #fff8e6; }
+.tier-4 .celebration-text { color: #ffe9b0; }
+
+.celebration.reduced .celebration-text {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes celebrate-pop {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.7); }
+  10% { opacity: 1; transform: translateY(0) scale(1.08); }
+  20% { transform: scale(0.99); }
+  28%, 78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-text {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 /* ---------- toast ---------- */
 
 .toast {

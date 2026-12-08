@@ -9,6 +9,7 @@ A single-player, offline-capable grammar practice app for the Kerala SSLC (Class
 - Practice sessions of 8 questions: due reviews first, then weak spots, then new items.
 - A 60-second timer per question. Running out counts as a miss and still shows the worked explanation.
 - Correct answers get speed praise from the actual timer: Outstanding (0–10s), Excellent (11–20s), Very Good (21–30s), Good (31–40s), Nice Work (41–50s), Correct! (51–59s).
+- Correct answers also trigger a matching celebration: confetti bursts, a shower, moderate confetti, or sparkles, with a big tier banner. Fires on correct answers only, respects reduced-motion, and cleans itself up.
 - A study lesson for every topic: 5 basic rules, two worked examples, then a direct practice link.
 - Wrong answers are taught, not just marked: the same sentence is shown with the chosen answer and the correct one, followed by the rule and the topic's basics.
 - Leitner spaced repetition (boxes 0–5, intervals 1/1/3/7/16/35 days).
