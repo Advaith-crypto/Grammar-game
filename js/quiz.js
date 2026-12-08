@@ -10,7 +10,24 @@ const INSTRUCTIONS = {
 };
 
 const QUESTION_SECONDS = 60;
+const SPEED_TIERS = [
+  { max: 10, level: "Outstanding!", message: "Lightning-fast! Excellent work!" },
+  { max: 20, level: "Excellent!", message: "Brilliant! You answered quickly!" },
+  { max: 30, level: "Very Good!", message: "Great job! Keep it up!" },
+  { max: 40, level: "Good!", message: "Well done! You're improving!" },
+  { max: 50, level: "Nice Work!", message: "Good effort! Keep practising!" },
+  { max: 59, level: "Correct!", message: "You made it just in time!" },
+];
 let timerStop = null;
+let secondsLeft = QUESTION_SECONDS;
+
+function secondsTaken() {
+  return Math.min(59, Math.max(0, Math.round(QUESTION_SECONDS - secondsLeft)));
+}
+
+function speedFeedback(taken) {
+  return SPEED_TIERS.find((tier) => taken <= tier.max) ?? SPEED_TIERS[SPEED_TIERS.length - 1];
+}
 
 function startTimer(card, onTimeout) {
   stopTimer();
@@ -31,7 +48,9 @@ function startTimer(card, onTimeout) {
   top.append(label, pill);
 
   let remaining = QUESTION_SECONDS;
+  secondsLeft = remaining;
   const paint = () => {
+    secondsLeft = remaining;
     text.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
     pill.classList.toggle("warn", remaining <= 10);
   };
@@ -120,6 +139,7 @@ function renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel })
     button.addEventListener("click", () => {
       if (answered) return;
       answered = true;
+      const taken = secondsTaken();
       stopTimer();
       const isCorrect = option.text === correctText;
       buttons.forEach((b) => {
@@ -133,6 +153,7 @@ function renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel })
       if (!boss) {
         showFeedback(card, {
           correct: isCorrect,
+          taken,
           explanation: item.explanation,
           lesson,
           type: item.type,
@@ -271,6 +292,7 @@ function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
       button.addEventListener("click", () => {
         if (answered) return;
         answered = true;
+        const taken = secondsTaken();
         stopTimer();
         const isCorrect = option.text === correctText && !forced;
         buttons.forEach((b) => {
@@ -288,6 +310,7 @@ function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
         if (!boss) {
           showFeedback(card, {
             correct: isCorrect,
+            taken,
             explanation: forced
               ? `A miss this time. ${item.explanation}`
               : item.explanation,
@@ -371,7 +394,7 @@ function appendContinue(card, { boss, onNext, nextLabel }) {
   button.focus({ preventScroll: true });
 }
 
-function showFeedback(card, { correct, timedOut = false, explanation, lesson, type, stem, chosen, answer, original, errorWord, corrected }) {
+function showFeedback(card, { correct, timedOut = false, taken = null, explanation, lesson, type, stem, chosen, answer, original, errorWord, corrected }) {
   const box = document.createElement("div");
   box.className = `feedback ${correct ? "ok" : "bad"}`;
 
@@ -380,7 +403,9 @@ function showFeedback(card, { correct, timedOut = false, explanation, lesson, ty
   title.textContent = correct ? "✓ Correct" : timedOut ? "✕ Time's up" : "✕ Not quite";
   box.append(title);
 
-  if (!correct) {
+  if (correct) {
+    box.append(speedBlock(taken ?? secondsTaken()));
+  } else {
     box.append(workedExample({ timedOut, type, stem, chosen, answer, original, errorWord, corrected }));
   }
 
@@ -394,6 +419,29 @@ function showFeedback(card, { correct, timedOut = false, explanation, lesson, ty
   }
 
   card.append(box);
+}
+
+function speedBlock(taken) {
+  const tier = speedFeedback(taken);
+  const wrap = document.createElement("div");
+  wrap.className = "fb-speed";
+
+  const head = document.createElement("div");
+  head.className = "speed-head";
+  const level = document.createElement("span");
+  level.className = "speed-badge";
+  level.textContent = tier.level;
+  const time = document.createElement("span");
+  time.className = "speed-time";
+  time.textContent = `${taken}s`;
+  head.append(level, time);
+
+  const msg = document.createElement("p");
+  msg.className = "speed-msg";
+  msg.textContent = tier.message;
+
+  wrap.append(head, msg);
+  return wrap;
 }
 
 function workedExample({ timedOut, type, stem, chosen, answer, original, errorWord, corrected }) {

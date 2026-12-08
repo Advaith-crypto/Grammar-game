@@ -1,5 +1,5 @@
 /* Grammar Quest service worker — app shell cache + question bank cache. */
-const CACHE_VERSION = "gq-shell-v4";
+const CACHE_VERSION = "gq-shell-v5";
 const SHELL = [
   "./",
   "./index.html",
