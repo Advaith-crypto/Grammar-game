@@ -310,7 +310,7 @@ function renderUnit(unitId) {
         <div class="row-between">
           <div>
             <div class="eyebrow">Unit boss</div>
-            <h2 style="margin-top:2px">12 questions · no hints</h2>
+            <h2 style="margin-top:2px">12 questions · 60s each</h2>
             <p class="tiny">${boss ? `Best: ${boss.best}/${boss.total} · ${boss.attempts} attempt${boss.attempts === 1 ? "" : "s"}` : "Unlocks when every topic in this unit is started."}</p>
           </div>
           ${ring(boss && boss.total ? Math.round((boss.best / boss.total) * 100) : 0, "", "gold")}
@@ -505,7 +505,7 @@ function renderPractice(params) {
       <section class="card card-hero">
         <div class="eyebrow">Mixed session</div>
         <h2 style="margin-top:3px">8 questions across the map</h2>
-        <p style="margin-top:6px">Due reviews first, then weak spots, then something new.</p>
+        <p style="margin-top:6px">Due reviews first, then weak spots, then something new. 60 seconds a question.</p>
         <button class="btn btn-block" style="margin-top:14px;background:#fff;color:var(--green-deep);border-color:#fff" data-action="start-mixed">Start practising</button>
       </section>
 

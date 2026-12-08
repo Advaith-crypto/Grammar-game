@@ -7,6 +7,7 @@ A single-player, offline-capable grammar practice app for the Kerala SSLC (Class
 ## What it does
 
 - Practice sessions of 8 questions: due reviews first, then weak spots, then new items.
+- A 60-second timer per question. Running out counts as a miss and still shows the worked explanation.
 - A study lesson for every topic: 5 basic rules, two worked examples, then a direct practice link.
 - Wrong answers are taught, not just marked: the same sentence is shown with the chosen answer and the correct one, followed by the rule and the topic's basics.
 - Leitner spaced repetition (boxes 0–5, intervals 1/1/3/7/16/35 days).

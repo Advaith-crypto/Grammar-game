@@ -691,6 +691,45 @@ h3 {
   margin-bottom: 10px;
 }
 
+.q-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.q-top .question-label { margin-bottom: 0; }
+
+.q-timer {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.q-timer svg {
+  width: 13px;
+  height: 13px;
+}
+
+.q-timer.warn {
+  border-color: transparent;
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
 .question-text {
   font-size: 1.13rem;
   line-height: 1.5;

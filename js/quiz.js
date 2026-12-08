@@ -9,6 +9,61 @@ const INSTRUCTIONS = {
   edit: "Tap the word that needs to change",
 };
 
+const QUESTION_SECONDS = 60;
+let timerStop = null;
+
+function startTimer(card, onTimeout) {
+  stopTimer();
+  const label = card.querySelector(".question-label");
+  if (!label) return;
+
+  const top = document.createElement("div");
+  top.className = "q-top";
+  label.replaceWith(top);
+
+  const pill = document.createElement("div");
+  pill.className = "q-timer";
+  pill.setAttribute("role", "timer");
+  pill.setAttribute("aria-label", "Time left for this question");
+  pill.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>1:00</span>';
+  const text = pill.querySelector("span");
+  top.append(label, pill);
+
+  let remaining = QUESTION_SECONDS;
+  const paint = () => {
+    text.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+    pill.classList.toggle("warn", remaining <= 10);
+  };
+  paint();
+
+  const id = setInterval(() => {
+    if (!card.isConnected) {
+      stopTimer();
+      return;
+    }
+    remaining -= 1;
+    paint();
+    if (remaining <= 0) {
+      stopTimer();
+      onTimeout?.();
+    }
+  }, 1000);
+
+  const stop = () => {
+    clearInterval(id);
+    if (timerStop === stop) timerStop = null;
+  };
+  timerStop = stop;
+}
+
+function stopTimer() {
+  if (!timerStop) return;
+  const stop = timerStop;
+  timerStop = null;
+  stop();
+}
+
 export function renderQuiz(mount, item, options = {}) {
   const { mode = "practice", lesson = null, onAnswer, onNext, nextLabel = "Continue" } = options;
   const boss = mode === "boss";
@@ -22,13 +77,15 @@ export function renderQuiz(mount, item, options = {}) {
   label.textContent = INSTRUCTIONS[item.type] ?? "Choose the correct answer";
   card.append(label);
 
+  let handleTimeout = null;
   if (item.type === "edit") {
-    renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel });
+    handleTimeout = renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel });
   } else {
-    renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel });
+    handleTimeout = renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel });
   }
 
   mount.append(card);
+  startTimer(card, handleTimeout);
 }
 
 function renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
@@ -63,6 +120,7 @@ function renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel })
     button.addEventListener("click", () => {
       if (answered) return;
       answered = true;
+      stopTimer();
       const isCorrect = option.text === correctText;
       buttons.forEach((b) => {
         b.disabled = true;
@@ -91,6 +149,34 @@ function renderChoice(card, item, { boss, lesson, onAnswer, onNext, nextLabel })
     buttons.push(button);
     list.append(button);
   });
+
+  return () => {
+    if (answered) return;
+    answered = true;
+    buttons.forEach((b) => {
+      b.disabled = true;
+      if (!boss) {
+        if (b.dataset.correct === "1") b.classList.add("correct");
+        else b.classList.add("dim");
+      }
+    });
+
+    if (!boss) {
+      showFeedback(card, {
+        correct: false,
+        timedOut: true,
+        explanation: item.explanation,
+        lesson,
+        type: item.type,
+        stem: item.stem,
+        chosen: null,
+        answer: correctText,
+      });
+    }
+
+    appendContinue(card, { boss, onNext, nextLabel });
+    onAnswer?.(false);
+  };
 }
 
 function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
@@ -108,6 +194,7 @@ function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
   let forced = false;
   let solved = false;
   let answered = false;
+  let optionButtons = [];
 
   for (const token of tokens) {
     if (/^\s+$/.test(token)) {
@@ -184,6 +271,7 @@ function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
       button.addEventListener("click", () => {
         if (answered) return;
         answered = true;
+        stopTimer();
         const isCorrect = option.text === correctText && !forced;
         buttons.forEach((b) => {
           b.disabled = true;
@@ -209,6 +297,7 @@ function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
             chosen: option.text,
             answer: correctText,
             original: item.passage,
+            errorWord: item.errorWord,
             corrected: correctSentence(item.passage, item.errorWord, correctText),
           });
         }
@@ -220,8 +309,50 @@ function renderEdit(card, item, { boss, lesson, onAnswer, onNext, nextLabel }) {
       list.append(button);
     });
 
+    optionButtons = buttons;
     optionHost.append(list);
   }
+
+  return () => {
+    if (answered) return;
+    answered = true;
+    forced = true;
+    solved = true;
+    for (const word of wordSpans) {
+      if (word.dataset.norm === errorNorm) word.classList.add("found");
+      word.style.pointerEvents = "none";
+      word.tabIndex = -1;
+    }
+    hint.textContent = "Time's up. The word to change is highlighted.";
+    revealCorrections();
+    const correctText = item.options[item.answer];
+    optionButtons.forEach((b) => {
+      b.disabled = true;
+      if (!boss) {
+        if (b.dataset.correct === "1") b.classList.add("correct");
+        else b.classList.add("dim");
+      }
+    });
+
+    if (!boss) {
+      showFeedback(card, {
+        correct: false,
+        timedOut: true,
+        explanation: item.explanation,
+        lesson,
+        type: "edit",
+        stem: item.passage,
+        chosen: null,
+        answer: correctText,
+        original: item.passage,
+        errorWord: item.errorWord,
+        corrected: correctSentence(item.passage, item.errorWord, correctText),
+      });
+    }
+
+    appendContinue(card, { boss, onNext, nextLabel });
+    onAnswer?.(false);
+  };
 }
 
 function appendContinue(card, { boss, onNext, nextLabel }) {
@@ -240,17 +371,17 @@ function appendContinue(card, { boss, onNext, nextLabel }) {
   button.focus({ preventScroll: true });
 }
 
-function showFeedback(card, { correct, explanation, lesson, type, stem, chosen, answer, original, corrected }) {
+function showFeedback(card, { correct, timedOut = false, explanation, lesson, type, stem, chosen, answer, original, errorWord, corrected }) {
   const box = document.createElement("div");
   box.className = `feedback ${correct ? "ok" : "bad"}`;
 
   const title = document.createElement("div");
   title.className = "fb-title";
-  title.textContent = correct ? "✓ Correct" : "✕ Not quite";
+  title.textContent = correct ? "✓ Correct" : timedOut ? "✕ Time's up" : "✕ Not quite";
   box.append(title);
 
   if (!correct) {
-    box.append(workedExample({ type, stem, chosen, answer, original, corrected }));
+    box.append(workedExample({ timedOut, type, stem, chosen, answer, original, errorWord, corrected }));
   }
 
   const body = document.createElement("p");
@@ -265,29 +396,33 @@ function showFeedback(card, { correct, explanation, lesson, type, stem, chosen, 
   card.append(box);
 }
 
-function workedExample({ type, stem, chosen, answer, original, corrected }) {
+function workedExample({ timedOut, type, stem, chosen, answer, original, errorWord, corrected }) {
   const wrap = document.createElement("div");
   wrap.className = "worked";
 
   if (type === "edit" && corrected) {
-    wrap.append(workedLine("✗", original || stem, "bad"));
+    const attempt = chosen && errorWord ? correctSentence(original, errorWord, chosen) : original || stem;
+    wrap.append(workedLine("✗", attempt, "bad"));
     wrap.append(workedLine("✓", corrected, "good"));
     return wrap;
   }
 
   if (/_{2,}/.test(stem || "")) {
-    wrap.append(fillBlankLine(stem, chosen, "bad"));
+    if (!timedOut && chosen) wrap.append(fillBlankLine(stem, chosen, "bad"));
     wrap.append(fillBlankLine(stem, answer, "good"));
     return wrap;
   }
 
-  const yours = document.createElement("div");
-  yours.className = "worked-line bad";
-  yours.textContent = `✗ You chose: ${chosen}`;
+  if (!timedOut && chosen) {
+    const yours = document.createElement("div");
+    yours.className = "worked-line bad";
+    yours.textContent = `✗ You chose: ${chosen}`;
+    wrap.append(yours);
+  }
   const right = document.createElement("div");
   right.className = "worked-line good";
   right.textContent = `✓ ${answer}`;
-  wrap.append(yours, right);
+  wrap.append(right);
   return wrap;
 }
 
